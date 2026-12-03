@@ -14,15 +14,23 @@ Danh mục FPS cho Yomi-Game Mod Launcher / FPS backend catalog for Yomi-Game Mo
 
 ## Giới thiệu / About
 
-`fps.json` describes the existing native, .NET and registry approaches. It does not contain executables or add support by itself. Using FPS tools can violate game terms; the user assumes the risk.
+`fps.json` là danh mục FPS mà Yomi-Game Mod Launcher đọc lúc khởi động (cache `Data\Extensions\fps.cache`, có bản dự phòng biên dịch sẵn).
+
+- `unlockers[]`: 3 bộ mở khoá **tích hợp sẵn trong app** — Genshin native (`unlockfps.exe` đi kèm bản cài), gói .NET của SpectrumQT (chỉ tải khi chọn), Registry cho HSR/HI3 (KeqingUnlock, có sao lưu).
+- `games{}` (0.1.0): trạng thái của **đủ 14 game** — `unlocker` (có bộ mở khoá), `ingame` (dùng tuỳ chọn trong game), `unsupported` (Endfield: công cụ hiện có phải tiêm vào tiến trình có anti-cheat ACE).
+- `excluded[]`: công cụ bị loại và lý do.
+
+Repo không chứa tệp thực thi. Dùng công cụ FPS có thể vi phạm điều khoản game; người dùng tự chịu rủi ro.
+
+`fps.json` is the FPS catalog the launcher reads at startup: 3 built-in unlockers, a status for all 14 games (`games{}`, 0.1.0) and the excluded tools.
 
 ## Bắt đầu / Getting started
 
-Read [INTEGRATION_GUIDE.md](INTEGRATION_GUIDE.md), then inspect `fps.json`. The launcher integration for 0.0.9 is still being developed.
+Đọc [INTEGRATION_GUIDE.md](INTEGRATION_GUIDE.md). Trong app: **Cài đặt → FPS Unlocker** hiển thị danh mục (nguồn trực tuyến / cache / tích hợp) và trạng thái từng game. Launcher ≥ 0.0.9 đọc `unlockers[]`; ≥ 0.1.0 đọc thêm `games{}`.
 
 ## Sử dụng / Usage
 
-The Genshin extension uses `fpsUnlock: true`; HSR and HI3 use their game IDs. Other games do not become supported merely by editing the catalog.
+Extension Genshin khai báo `fpsUnlock: true`; HSR/HI3 dùng mã game. Thêm game mới vào `games{}` chỉ đổi phần hiển thị trạng thái; muốn có bộ mở khoá thật phải có backend trong app (native/registry/dotnet) và mục trong `unlockers[]`.
 
 ## Kiểm thử / Tests
 
