@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-03",
+  "updated": "2026-12-12",
   "repo": "YomiHub-Project/Yomi-Game-Mod-FPS",
   "unlockers": [
     {
@@ -28,7 +28,7 @@
       "upstream": "34736384/genshin-fps-unlock",
       "method": "dotnet",
       "license": "MIT",
-      "note": "The package wraps unlockfps_nc.exe. Requires .NET Desktop Runtime; using an unlocker may violate game terms."
+      "note": "The package wraps unlockfps_nc.exe (upstream 34736384/genshin-fps-unlock v3.6.0 adds HDR registry persistence and translations; SpectrumQT package currently v3.3.2). Requires .NET Desktop Runtime; using an unlocker may violate game terms."
     },
     {
       "id": "honkai-registry",
